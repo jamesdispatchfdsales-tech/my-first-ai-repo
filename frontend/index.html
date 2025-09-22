@@ -1,0 +1,67 @@
+<!-- frontend/index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Web AI Agent</title>
+    <style>
+        /* Simple styling */
+        body { font-family: system-ui, sans-serif; background: #f5f5f5; display: grid; place-content: center; min-height: 100vh; }
+        .container { width: 600px; background: white; padding: 2rem; border-radius: 1rem; box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
+        textarea { width: 100%; padding: 0.5rem; font-size: 1rem; border: 1px solid #ccc; border-radius: 8px; }
+        button { display: block; width: 100%; padding: 0.75rem; background: #007bff; color: white; border: none; border-radius: 8px; font-size: 1rem; margin-top: 1rem; cursor: pointer; }
+        button:disabled { background: #aaa; }
+        #response { margin-top: 1.5rem; padding: 1rem; background: #e9ecef; border-radius: 8px; white-space: pre-wrap; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Web AI Agent</h1>
+        <p>Apna goal yahan likhein. Agent usay poora karne ki koshish karega.</p>
+        <textarea id="goal-input" rows="4" placeholder="e.g., 'blog ke liye ek nayi GitHub repo banao jiska naam my-awesome-blog ho'"></textarea>
+        <button id="run-btn">Run Agent</button>
+        <div id="response">Agent ke jawab ka intezar hai...</div>
+    </div>
+
+    <script>
+        const goalInput = document.getElementById('goal-input');
+        const runBtn = document.getElementById('run-btn');
+        const responseDiv = document.getElementById('response');
+
+        runBtn.addEventListener('click', async () => {
+            const goal = goalInput.value.trim();
+            if (!goal) {
+                alert('Please enter a goal.');
+                return;
+            }
+
+            runBtn.disabled = true;
+            runBtn.textContent = 'Processing...';
+            responseDiv.textContent = 'Agent kaam kar raha hai...';
+
+            try {
+                // Backend API ko call karein
+                const response = await fetch('http://localhost:3001/run-agent', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ goal: goal } )
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    responseDiv.textContent = data.response;
+                } else {
+                    responseDiv.textContent = `Error: ${data.error}`;
+                }
+
+            } catch (error) {
+                responseDiv.textContent = 'Server se connect nahi ho saka. Kya backend server chal raha hai?';
+            } finally {
+                runBtn.disabled = false;
+                runBtn.textContent = 'Run Agent';
+            }
+        });
+    </script>
+</body>
+</html>
