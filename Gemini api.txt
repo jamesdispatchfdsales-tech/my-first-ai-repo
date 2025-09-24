@@ -1,0 +1,34 @@
+# ===== FMCSA ZIP MERGER =====
+from google.colab import files
+import os
+import zipfile
+import pandas as pd
+import glob
+
+# ---------- Step 1: Upload ZIP files ----------
+print("Upload all your ZIP files containing CSVs:")
+uploaded = files.upload()
+
+# Folder for uploaded zips
+UPLOAD_FOLDER = "/content/zips"
+os.makedirs(UPLOAD_FOLDER, exist_ok=True)
+
+for name in uploaded.keys():
+    os.rename(name, os.path.join(UPLOAD_FOLDER, name))
+
+print(f"\nUploaded files:\n{os.listdir(UPLOAD_FOLDER)}")
+
+# ---------- Step 2: Extract and merge CSVs ----------
+merged_rows = []
+
+
+AIzaSyDn2si_GKk0h0teqk2vluMpNAE_D87dddI
+AIzaSyBQO1Y_rE6etfKXrwrzvDQfhgZ8D1S39RU
+AIzaSyDN0zFOBP759hDnrM6qcxoOe8FrEn3gSNQ
+AIzaSyDr93KCb1S959VacvyXQJ9IKGi33hBtE18
+AIzaSyAoHeDZImkwV42lXHAsB7DYIubW4OSt7Jg
+AIzaSyBI5dKFsjKL0ajRDZdv0BCPoL72HReddco
+AIzaSyDxN2DB9YxGC2AvA0ZOJLeb77_80G3hXGY
+AIzaSyBg3geBLwzQeYlJlnV6jx5CeDeSiz7QPBI
+AIzaSyBThLXBkwj6hnvYCNQQzrDmuVUwayC8Sls
+AIzaSyDm3fBp6au6jnrr-aTr941YnRz77ma2nG0
